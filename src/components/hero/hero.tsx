@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { gsap, useGSAP, SplitText } from "@/lib/gsap";
+import { Preloader } from "./preloader";
 
 const HEADING = ["hey!", "im amaan"];
 
@@ -28,9 +30,179 @@ function Arrow() {
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
+  const intro = useRef<gsap.core.Timeline | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useGSAP(
+    () => {
+      const q = gsap.utils.selector(root);
+      const el = root.current!;
+      const unit = () => el.querySelector<HTMLElement>("[data-stage]")!.offsetWidth / 1818;
+
+      const table = q("[data-table]");
+      const heading = q("[data-heading]");
+      const rule = q("[data-rule]");
+      const paras = q("[data-para]");
+      const buttons = q("[data-btn]");
+      const arrows = q("[data-btn-arrow]");
+      const findLabel = q("[data-find]");
+      const findLine = q("[data-find-line]");
+      const icons = q("[data-icon]");
+      const board = q("[data-board]");
+      const boardShadow = q("[data-board-shadow]");
+      const grain = q("[data-grain]");
+
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        { reduced: "(prefers-reduced-motion: reduce)", ok: "(prefers-reduced-motion: no-preference)" },
+        (ctx) => {
+          if (ctx.conditions?.reduced) {
+            intro.current = gsap.timeline({ paused: true });
+            return;
+          }
+
+          const u = unit();
+          const head = SplitText.create(heading, { type: "lines,chars", mask: "lines" });
+          const words = SplitText.create(paras, { type: "words" });
+
+          // ---------- initial states (hidden behind the preloader) ----------
+          gsap.set(table, { scale: 1.1, filter: "brightness(0.35) saturate(0.7)" });
+          gsap.set(head.chars, { yPercent: 115, rotation: 6, filter: "blur(10px)", transformOrigin: "0% 100%" });
+          gsap.set(rule, { scaleX: 0, transformOrigin: "0% 50%" });
+          gsap.set(words.words, { autoAlpha: 0, y: 10 * u, filter: "blur(10px)" });
+          gsap.set(buttons, { autoAlpha: 0, scale: 0.88, y: 26 * u, filter: "blur(12px)" });
+          gsap.set(arrows, { autoAlpha: 0, x: -16 * u });
+          gsap.set(findLabel, { autoAlpha: 0, filter: "blur(8px)" });
+          gsap.set(findLine, { scaleX: 0, transformOrigin: "0% 50%" });
+          gsap.set(icons, { autoAlpha: 0, scale: 0.4, rotation: -24, filter: "blur(8px)" });
+          gsap.set(board, {
+            autoAlpha: 0,
+            y: 90 * u,
+            scale: 1.08,
+            rotation: 5,
+            filter: "blur(16px)",
+            transformPerspective: 1400,
+          });
+          gsap.set(boardShadow, { autoAlpha: 0, scale: 1.12, x: 50 * u, y: 80 * u });
+
+          // ---------- intro: plays while the clouds clear ----------
+          const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+
+          // the table surfaces from the mist
+          tl.to(table, { scale: 1, filter: "brightness(1) saturate(1)", duration: 3.2, ease: "power2.out" }, 0);
+
+          // the board floats in and settles
+          tl.to(board, { autoAlpha: 1, y: 0, scale: 1, rotation: 0, filter: "blur(0px)", duration: 2.4 }, 0.35)
+            .to(boardShadow, { autoAlpha: 1, scale: 1, x: 16 * u, y: 26 * u, duration: 2.4 }, 0.4);
+
+          // heading rises out of its line masks, sharpening as it lands
+          tl.to(
+            head.chars,
+            { yPercent: 0, rotation: 0, filter: "blur(0px)", duration: 1.8, stagger: 0.035 },
+            0.45,
+          );
+
+          // supporting copy
+          tl.to(rule, { scaleX: 1, duration: 1.6 }, 1.0)
+            .to(
+              words.words,
+              { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.3, stagger: 0.012, ease: "power3.out" },
+              1.05,
+            )
+            .to(
+              buttons,
+              { autoAlpha: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 1.3, stagger: 0.1, ease: "back.out(1.5)" },
+              1.55,
+            )
+            .to(arrows, { autoAlpha: 1, x: 0, duration: 1.2, stagger: 0.1 }, 1.9)
+            .to(findLabel, { autoAlpha: 1, filter: "blur(0px)", duration: 1 }, 1.9)
+            .to(findLine, { scaleX: 1, duration: 1.6 }, 1.95)
+            .to(
+              icons,
+              { autoAlpha: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 1.1, stagger: 0.07, ease: "back.out(2.2)" },
+              2.05,
+            )
+            .add(() => {
+              head.revert();
+              words.revert();
+              gsap.set([...buttons, ...icons, ...board], { clearProps: "filter" });
+            });
+
+          intro.current = tl;
+
+          // ---------- film grain ----------
+          const jitter = gsap
+            .timeline({ repeat: -1 })
+            .call(() => {
+              gsap.set(grain, {
+                backgroundPosition: `${gsap.utils.random(0, 200, 1)}px ${gsap.utils.random(0, 200, 1)}px`,
+              });
+            })
+            .to({}, { duration: 0.09 });
+
+          // ---------- 2.5D parallax + lamp on fine pointers ----------
+          const fine = window.matchMedia("(pointer: fine)").matches;
+          if (!fine) return () => jitter.kill();
+
+          const lamp = el.querySelector<HTMLElement>("[data-lamp]")!;
+          const layer = (sel: string, prop: string, dur = 1.2) =>
+            gsap.quickTo(q(sel), prop, { duration: dur, ease: "power3.out" });
+
+          const tableX = layer("[data-table-wrap]", "x", 1.6);
+          const tableY = layer("[data-table-wrap]", "y", 1.6);
+          const textX = layer("[data-copy]", "x");
+          const textY = layer("[data-copy]", "y");
+          const iconsX = layer("[data-icons]", "x", 0.9);
+          const boardRY = layer("[data-board-tilt]", "rotationY");
+          const boardRX = layer("[data-board-tilt]", "rotationX");
+          const boardX = layer("[data-board-tilt]", "x");
+          const boardY = layer("[data-board-tilt]", "y");
+          const shadowX = layer("[data-board-shadow-wrap]", "x");
+          const shadowY = layer("[data-board-shadow-wrap]", "y");
+          gsap.set(q("[data-board-tilt]"), { transformPerspective: 1200 });
+
+          const onMove = (e: PointerEvent) => {
+            const nx = e.clientX / window.innerWidth - 0.5;
+            const ny = e.clientY / window.innerHeight - 0.5;
+            const s = unit();
+            tableX(-nx * 22 * s);
+            tableY(-ny * 16 * s);
+            textX(nx * 7 * s);
+            textY(ny * 5 * s);
+            iconsX(nx * 6 * s);
+            boardRY(nx * 9);
+            boardRX(-ny * 7);
+            boardX(nx * 16 * s);
+            boardY(ny * 12 * s);
+            shadowX(-nx * 26 * s);
+            shadowY(-ny * 20 * s);
+            gsap.to(lamp, {
+              "--lx": `${(nx + 0.5) * 100}%`,
+              "--ly": `${(ny + 0.5) * 100}%`,
+              duration: 1.4,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          };
+          window.addEventListener("pointermove", onMove);
+
+          return () => {
+            jitter.kill();
+            window.removeEventListener("pointermove", onMove);
+          };
+        },
+      );
+    },
+    { scope: root },
+  );
 
   return (
     <>
+      {loading && (
+        <Preloader onReveal={() => intro.current?.play()} onDone={() => setLoading(false)} />
+      )}
+
       <section
         ref={root}
         data-hero
