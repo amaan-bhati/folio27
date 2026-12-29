@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
+
+  --color-ink: #120c08;
+  --color-cream: #efe4cf;
+  --color-parchment: #e6d9c1;
+  --color-sepia: #d3c6ae;
 }
