@@ -6,6 +6,7 @@ import { Toolbox } from "@/components/toolbox/toolbox";
 import { OpenSource } from "@/components/opensource/opensource";
 import { Speaker } from "@/components/speaker/speaker";
 import { Voices } from "@/components/voices/voices";
+import { Journal } from "@/components/journal/journal";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Community />
       <Speaker />
       <Voices />
+      <Journal />
     </main>
   );
 }
