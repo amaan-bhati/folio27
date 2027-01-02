@@ -131,11 +131,11 @@ export function About() {
             <div data-photo className="relative h-584 overflow-hidden bg-[#b9b4ac] max-lg:h-auto max-lg:aspect-[471/584]">
               <div data-photo-img className="absolute -inset-y-30 inset-x-0">
                 <Image
-                  src="/about/portrait.webp"
+                  src="/about/amaan-bw.webp"
                   alt="Portrait of Amaan Bhati"
                   fill
                   sizes="(min-width: 1024px) 32vw, 90vw"
-                  className="object-cover object-top grayscale contrast-[1.05]"
+                  className="object-cover object-center grayscale contrast-[1.05]"
                 />
               </div>
             </div>

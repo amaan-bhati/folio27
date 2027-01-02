@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { Masthead } from "@/components/paper/masthead";
 import { Stamp } from "@/components/paper/stamp";
 import { ROWS, TOOLS, type Tool } from "./data";
+import { useToolboxMotion } from "./motion";
 
 /*
  * "Toolbox": a specimen catalogue. Each tool is an index card; the cards
@@ -74,6 +75,7 @@ function Specimen({ tool, tilt }: { tool: Tool; tilt: string }) {
 
 export function Toolbox() {
   const root = useRef<HTMLElement>(null);
+  useToolboxMotion(root);
 
   return (
     <section
