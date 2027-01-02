@@ -5,6 +5,7 @@ import { HandNote } from "@/components/paper/hand-note";
 import { Stamp } from "@/components/paper/stamp";
 import { ENTRIES, PHOTOS, STATS } from "./data";
 import { EntryBlock, PaperClip, PencilArrow, Pin, Print, Tape } from "./pieces";
+import { useCommunityMotion } from "./motion";
 
 /*
  * "Building Communities": a newspaper-style spread of chapters, prints and
@@ -31,6 +32,7 @@ const note = "absolute text-[length:calc(var(--spacing)*15)] leading-[1.4] max-l
 
 export function Community() {
   const root = useRef<HTMLElement>(null);
+  useCommunityMotion(root);
   const [mlsa, keploy, gdsc, oss, hack, devcom, mentor, talks] = ENTRIES;
 
   return (

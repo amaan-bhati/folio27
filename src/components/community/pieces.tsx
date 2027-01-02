@@ -53,7 +53,7 @@ export function Print({
       {frame && (
         <span aria-hidden className="absolute inset-0 translate-x-8 -translate-y-6 rotate-[2.5deg] border border-rule bg-[#f6f3ed]" />
       )}
-      <div className="group relative border border-[#dcd5c8] bg-[#f7f4ee] p-9 shadow-[0_calc(var(--spacing)*8)_calc(var(--spacing)*18)_rgba(40,30,20,0.22)] transition-[rotate,scale,translate] duration-700 ease-[cubic-bezier(.2,.8,.1,1)] hover:z-10 hover:-translate-y-6 hover:scale-[1.03] hover:rotate-[-1deg]">
+      <div data-print-inner className="group relative border border-[#dcd5c8] bg-[#f7f4ee] p-9 shadow-[0_calc(var(--spacing)*8)_calc(var(--spacing)*18)_rgba(40,30,20,0.22)] transition-[rotate,scale,translate] duration-700 ease-[cubic-bezier(.2,.8,.1,1)] hover:z-10 hover:-translate-y-6 hover:scale-[1.03] hover:rotate-[-1deg]">
         <div className="overflow-hidden">
           <Image
             src={photo.src}

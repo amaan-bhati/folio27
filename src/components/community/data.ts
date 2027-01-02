@@ -106,7 +106,7 @@ export const ENTRIES: Entry[] = [
       "Spoke at conferences, hosted workshops, and shared knowledge on modern development.",
     reach: "8K+ attendees",
     tagline: ["Sharing knowledge.", "Creating ripple effects."],
-    place: "top-760 left-890 w-172",
+    place: "top-756 left-884 w-180",
   },
 ];
 
