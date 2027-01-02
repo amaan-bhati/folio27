@@ -6,6 +6,7 @@ import { HandNote } from "@/components/paper/hand-note";
 import { Stamp } from "@/components/paper/stamp";
 import { ProjectCard } from "./card";
 import { FILTERS, PROJECTS, type FilterId } from "./data";
+import { useArchiveMotion } from "./motion";
 
 /*
  * "Project Archive": an editorial spread on light paper that slides up over
@@ -26,6 +27,8 @@ export function Archive() {
   const root = useRef<HTMLElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
   const [active, setActive] = useState<FilterId>("all");
+
+  useArchiveMotion(root);
 
   const choose = (id: FilterId) => {
     if (id === active) return;
@@ -145,7 +148,7 @@ export function Archive() {
           }
           className="absolute top-78 right-86 w-106 max-lg:hidden"
         />
-        <div data-side className="absolute top-260 left-84 flex flex-col items-center gap-40 max-lg:hidden">
+        <div data-side data-speed="0.25" className="absolute top-260 left-84 flex flex-col items-center gap-40 max-lg:hidden">
           <span className="rotate-180 text-[length:calc(var(--spacing)*10)] tracking-[0.28em] uppercase [writing-mode:vertical-rl]">
             Selected Works
           </span>
