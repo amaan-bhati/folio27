@@ -194,11 +194,14 @@ export function Preloader({ onReveal, onDone }: Props) {
       };
 
       // Count follows real asset loading, with a floor so it never flashes by.
-      const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("[data-hero] img"));
-      const jobs: Promise<unknown>[] = [
-        document.fonts.ready,
-        ...imgs.map((img) => img.decode().catch(() => undefined)),
-      ];
+      // Only wait on images that are actually on screen: lazy or hidden ones
+      // (mobile hides some props) never load, and each wait is capped anyway.
+      const onScreen = (img: HTMLImageElement) =>
+        img.checkVisibility() && img.getBoundingClientRect().top < window.innerHeight;
+      const capped = (p: Promise<unknown>) =>
+        Promise.race([p.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
+      const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("[data-hero] img")).filter(onScreen);
+      const jobs: Promise<unknown>[] = [capped(document.fonts.ready), ...imgs.map((img) => capped(img.decode()))];
       let loaded = 0;
       jobs.forEach((j) => j.then(() => (loaded += 1)));
 
