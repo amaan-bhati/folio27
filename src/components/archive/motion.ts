@@ -26,7 +26,7 @@ export function useArchiveMotion(root: RefObject<HTMLElement | null>) {
             filter: "brightness(0.35)",
             transformOrigin: "50% 100%",
             ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: true },
+            scrollTrigger: { trigger: hero.nextElementSibling ?? el, start: "top bottom", end: "top top", scrub: true },
           });
         }
 
