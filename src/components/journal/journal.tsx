@@ -29,7 +29,7 @@ export function Journal() {
       <div className="relative mx-auto w-1578 px-34 pt-14 pb-30 max-lg:w-full max-lg:px-22 max-lg:pt-40 max-lg:pb-50">
         {/* heading */}
         <header className="flex items-center max-lg:flex-col max-lg:items-start max-lg:gap-18">
-          <h2 data-title className="font-display text-[length:calc(var(--spacing)*150)] leading-[0.95] tracking-[-0.02em] uppercase max-lg:text-[length:calc(var(--spacing)*96)]">
+          <h2 data-title className="font-display text-[length:calc(var(--spacing)*150)] leading-[0.95] tracking-[-0.02em] uppercase max-lg:text-[length:calc(var(--spacing)*72)]">
             Journal
           </h2>
           <span data-vrule className="mx-50 h-86 w-px bg-graphite/40 max-lg:hidden" />

@@ -17,7 +17,7 @@ export function useJournalMotion(root: RefObject<HTMLElement | null>) {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         // ---------- heading ----------
-        const title = SplitText.create(q("[data-title]"), { type: "chars", mask: "chars" });
+        const title = SplitText.create(q("[data-title]"), { type: "words,chars", mask: "chars" });
         gsap
           .timeline({ defaults: { ease: "expo.out" }, scrollTrigger: { trigger: el, start: "top 70%", once: true } })
           .from(title.chars, { yPercent: 105, duration: 1.4, stagger: 0.06 }, 0)
