@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, SplitText } from "@/lib/gsap";
 import { Preloader } from "./preloader";
+import { Props } from "./props";
 
 const HEADING = ["hey!", "im amaan"];
 
@@ -51,6 +52,7 @@ export function Hero() {
       const board = q("[data-board]");
       const boardShadow = q("[data-board-shadow]");
       const grain = q("[data-grain]");
+      const pops = q("[data-pop]");
 
       const mm = gsap.matchMedia();
 
@@ -85,6 +87,15 @@ export function Hero() {
             transformPerspective: 1400,
           });
           gsap.set(boardShadow, { autoAlpha: 0, scale: 1.12, x: 50 * u, y: 80 * u });
+          // props start above the table, tilted, then drop onto it
+          gsap.set(pops, {
+            autoAlpha: 0,
+            scale: 0.5,
+            y: -70 * u,
+            rotation: () => gsap.utils.random(-22, 22),
+            filter: "blur(10px)",
+            transformPerspective: 900,
+          });
 
           // ---------- intro: plays while the clouds clear ----------
           const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
@@ -95,6 +106,22 @@ export function Hero() {
           // the board floats in and settles
           tl.to(board, { autoAlpha: 1, y: 0, scale: 1, rotation: 0, filter: "blur(0px)", duration: 2.4 }, 0.35)
             .to(boardShadow, { autoAlpha: 1, scale: 1, x: 16 * u, y: 26 * u, duration: 2.4 }, 0.4);
+
+          // props pop onto the table one after another
+          tl.to(
+            pops,
+            {
+              autoAlpha: 1,
+              scale: 1,
+              y: 0,
+              rotation: 0,
+              filter: "blur(0px)",
+              duration: 1.05,
+              ease: "back.out(2.1)",
+              stagger: { each: 0.075, from: "start" },
+            },
+            0.75,
+          );
 
           // heading rises out of its line masks, sharpening as it lands
           tl.to(
@@ -126,7 +153,7 @@ export function Hero() {
             .add(() => {
               head.revert();
               words.revert();
-              gsap.set([...buttons, ...icons, ...board], { clearProps: "filter" });
+              gsap.set([...buttons, ...icons, ...board, ...pops], { clearProps: "filter" });
             });
 
           intro.current = tl;
@@ -161,6 +188,11 @@ export function Hero() {
           const shadowX = layer("[data-board-shadow-wrap]", "x");
           const shadowY = layer("[data-board-shadow-wrap]", "y");
           gsap.set(q("[data-board-tilt]"), { transformPerspective: 1200 });
+          const props = q("[data-par]").map((p) => ({
+            x: gsap.quickTo(p, "x", { duration: 1.3, ease: "power3.out" }),
+            y: gsap.quickTo(p, "y", { duration: 1.3, ease: "power3.out" }),
+            depth: Number((p as HTMLElement).dataset.depth ?? 10),
+          }));
 
           const onMove = (e: PointerEvent) => {
             const nx = e.clientX / window.innerWidth - 0.5;
@@ -177,6 +209,10 @@ export function Hero() {
             boardY(ny * 12 * s);
             shadowX(-nx * 26 * s);
             shadowY(-ny * 20 * s);
+            for (const p of props) {
+              p.x(nx * p.depth * s);
+              p.y(ny * p.depth * 0.75 * s);
+            }
             gsap.to(lamp, {
               "--lx": `${(nx + 0.5) * 100}%`,
               "--ly": `${(ny + 0.5) * 100}%`,
@@ -311,8 +347,11 @@ export function Hero() {
             </ul>
           </div>
 
+          {/* paper props under the clipboard */}
+          <Props />
+
           {/* clipboard portrait */}
-          <div className="absolute top-22 left-1268 w-548 rotate-[6.5deg] max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:mx-auto max-lg:mt-110 max-lg:w-460 max-lg:rotate-[3deg]">
+          <div className="absolute z-10 top-22 left-1268 w-548 rotate-[6.5deg] max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:mx-auto max-lg:mt-110 max-lg:w-460 max-lg:rotate-[3deg]">
             <div data-board-shadow-wrap className="absolute inset-0">
               <div data-board-shadow className="absolute inset-0">
                 <Image
@@ -342,6 +381,8 @@ export function Hero() {
               </div>
             </div>
           </div>
+          {/* props resting on top of the clipboard */}
+          <Props front />
         </div>
 
         {/* film grain */}
