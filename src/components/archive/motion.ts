@@ -42,7 +42,7 @@ export function useArchiveMotion(root: RefObject<HTMLElement | null>) {
         });
 
         // ---------- title: letters rise out of the page ----------
-        const title = SplitText.create(q("[data-title]"), { type: "chars", mask: "chars" });
+        const title = SplitText.create(q("[data-title]"), { type: "words,chars", mask: "chars" });
         gsap.from(title.chars, {
           yPercent: 105,
           duration: 1.5,

@@ -81,7 +81,7 @@ export function Toolbox() {
     <section
       ref={root}
       id="toolbox"
-      className="relative z-10 overflow-hidden bg-paper text-graphite [--spacing:calc(100vw/1536)] max-lg:[--spacing:calc(100vw/440)]"
+      className="relative z-10 overflow-hidden bg-paper text-graphite [--spacing:calc(100vw/1536)] max-lg:[--spacing:calc(100vw/440)] md:max-lg:[--spacing:calc(100vw/760)]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[url(/hero/grain.png)] opacity-35 mix-blend-multiply" />
 
@@ -139,7 +139,7 @@ export function Toolbox() {
         {/* the catalogue */}
         <div className="mt-36 flex flex-col max-lg:mt-40 max-lg:gap-24">
           {TOOLS.map((row, r) => (
-            <div key={r} data-tool-row className={`flex gap-14 ${ROWS[r].offset} ${r > 0 ? "-mt-6" : ""} max-lg:ml-0 max-lg:mt-0 max-lg:flex-col max-lg:gap-24`}>
+            <div key={r} data-tool-row className={`flex gap-14 ${ROWS[r].offset} ${r > 0 ? "-mt-6" : ""} max-lg:ml-0 max-lg:mt-0 max-lg:flex-col max-lg:gap-24 md:max-lg:grid md:max-lg:grid-cols-2`}>
               {row.map((t, i) => (
                 <Specimen key={t.name} tool={t} tilt={ROWS[r].tilt[i]} />
               ))}

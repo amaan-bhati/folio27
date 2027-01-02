@@ -242,7 +242,7 @@ export function Hero() {
       <section
         ref={root}
         data-hero
-        className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink lg:sticky lg:top-0 [--spacing:min(calc(100vw/1818),calc(100svh/1132))] max-lg:h-auto max-lg:min-h-svh max-lg:[--spacing:calc(100vw/640)]"
+        className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink lg:sticky lg:top-0 [--spacing:min(calc(100vw/1818),calc(100svh/1132))] max-lg:h-auto max-lg:min-h-svh max-lg:[--spacing:calc(100vw/640)] md:max-lg:[--spacing:calc(100vw/980)]"
       >
         {/* ---------- table ---------- */}
         <div data-table-wrap className="absolute -inset-[4%]">
@@ -289,12 +289,12 @@ export function Hero() {
 
             <div data-rule className="mt-24 h-2.5 w-85 bg-cream/85" />
 
-            <p data-para className={`mt-36 max-w-520 font-serif text-[length:calc(var(--spacing)*22)] leading-[1.56] text-sepia max-lg:text-[length:calc(var(--spacing)*25)]`}>
+            <p data-para className={`mt-36 max-w-520 font-serif lg:whitespace-nowrap text-[length:calc(var(--spacing)*22)] leading-[1.56] text-sepia max-lg:text-[length:calc(var(--spacing)*25)]`}>
               I&apos;m a builder at heart. I love turning ideas into impactful <br className="max-lg:hidden" />
               products, collaborating with incredible people, and <br className="max-lg:hidden" />
               contributing to communities that inspire growth.
             </p>
-            <p data-para className={`mt-21 max-w-520 font-serif text-[length:calc(var(--spacing)*22)] leading-[1.56] text-sepia max-lg:text-[length:calc(var(--spacing)*25)]`}>
+            <p data-para className={`mt-21 max-w-520 font-serif lg:whitespace-nowrap text-[length:calc(var(--spacing)*22)] leading-[1.56] text-sepia max-lg:text-[length:calc(var(--spacing)*25)]`}>
               This space is a reflection of my journey — the work, <br className="max-lg:hidden" />
               the lessons, and the moments that continue to shape <br className="max-lg:hidden" />
               the way I build.

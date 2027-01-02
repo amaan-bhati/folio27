@@ -71,7 +71,7 @@ export function Archive() {
       ref={root}
       id="work"
       data-archive
-      className="relative z-10 overflow-hidden bg-paper text-graphite shadow-[0_-30px_90px_rgba(0,0,0,0.65)] [--spacing:calc(100vw/1536)] max-lg:[--spacing:calc(100vw/440)]"
+      className="relative z-10 overflow-hidden bg-paper text-graphite shadow-[0_-30px_90px_rgba(0,0,0,0.65)] [--spacing:calc(100vw/1536)] max-lg:[--spacing:calc(100vw/440)] md:max-lg:[--spacing:calc(100vw/760)]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[url(/hero/grain.png)] opacity-35 mix-blend-multiply" />
 
@@ -105,7 +105,7 @@ export function Archive() {
         </p>
 
         {/* filters */}
-        <nav className="relative mt-30 flex justify-center max-lg:overflow-x-auto max-lg:justify-start" aria-label="Filter projects">
+        <nav data-lenis-prevent className="relative mt-30 flex justify-center max-lg:justify-start max-lg:overflow-x-auto max-lg:[scrollbar-width:none]" aria-label="Filter projects">
           <ul className="relative flex items-center">
             {FILTERS.map((f, i) => (
               <li key={f.id} data-tab-item className="flex items-center">
@@ -167,7 +167,7 @@ export function Archive() {
         />
 
         {/* the stack of projects */}
-        <div data-grid className="mx-80 mt-28 grid grid-cols-3 gap-x-6 gap-y-18 max-lg:mx-0 max-lg:mt-40 max-lg:grid-cols-1 max-lg:gap-y-40">
+        <div data-grid className="mx-80 mt-28 grid grid-cols-3 gap-x-6 gap-y-18 max-lg:mx-0 max-lg:mt-40 max-lg:grid-cols-1 max-lg:gap-y-40 md:max-lg:grid-cols-2 md:max-lg:gap-x-24">
           {PROJECTS.map((p, i) => (
             <div
               key={p.slug}

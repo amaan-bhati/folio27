@@ -233,7 +233,7 @@ export function Props({ front = false }: { front?: boolean }) {
       className={
         front
           ? "contents max-lg:hidden"
-          : "contents max-lg:mt-110 max-lg:grid max-lg:grid-cols-2 max-lg:items-center max-lg:gap-x-36 max-lg:gap-y-44"
+          : "contents max-lg:mt-110 max-lg:grid max-lg:grid-cols-2 md:max-lg:grid-cols-3 max-lg:items-center max-lg:gap-x-36 max-lg:gap-y-44"
       }
     >
       {items.map((p) => (

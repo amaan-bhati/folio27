@@ -31,7 +31,7 @@ export function About() {
     <section
       ref={root}
       id="about"
-      className="relative z-10 overflow-hidden bg-paper text-graphite shadow-[0_-30px_90px_rgba(0,0,0,0.65)] [--spacing:calc(100vw/1536)] max-lg:[--spacing:calc(100vw/440)]"
+      className="relative z-10 overflow-hidden bg-paper text-graphite shadow-[0_-30px_90px_rgba(0,0,0,0.65)] [--spacing:calc(100vw/1536)] max-lg:[--spacing:calc(100vw/440)] md:max-lg:[--spacing:calc(100vw/760)]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[url(/hero/grain.png)] opacity-35 mix-blend-multiply" />
 
@@ -49,9 +49,9 @@ export function About() {
         <span data-rule className="mt-12 block h-px bg-graphite/80" />
 
         {/* the name, set edge to edge */}
-        <h2 aria-label="Amaan Bhati" data-name className="flex justify-between overflow-hidden pt-24 pb-12 font-display text-[length:calc(var(--spacing)*196)] leading-[0.9] font-normal">
+        <h2 aria-label="Amaan Bhati" data-name className="flex justify-between overflow-hidden pt-24 pb-12 font-display text-[length:calc(var(--spacing)*196)] leading-[0.9] font-normal max-lg:flex-wrap max-lg:text-[length:calc(var(--spacing)*104)] md:max-lg:flex-nowrap md:max-lg:text-[length:calc(var(--spacing)*98)]">
           {NAME.split("").map((ch, i) => (
-            <span key={i} aria-hidden data-name-ch className={ch === " " ? "w-50" : "inline-block"}>
+            <span key={i} aria-hidden data-name-ch className={ch === " " ? "w-50 max-lg:h-0 max-lg:w-full md:max-lg:w-20" : "inline-block"}>
               {ch === " " ? "" : ch}
             </span>
           ))}
@@ -59,11 +59,11 @@ export function About() {
 
         <span data-rule className="block h-px bg-graphite/80" />
         <div className={`flex items-center justify-between py-12 ${small} text-[length:calc(var(--spacing)*10.5)]`}>
-          <span data-line-item className="flex gap-70">
+          <span data-line-item className="flex gap-70 max-lg:gap-16">
             <span>Est.</span>
             <span>2022</span>
           </span>
-          <nav data-line-item className="flex items-center gap-38">
+          <nav data-line-item className="flex items-center gap-38 max-lg:gap-12">
             <a href="#work" className="transition-colors hover:text-umber">Work</a>
             <span>/</span>
             <a href="#journal" className="transition-colors hover:text-umber">Words</a>
@@ -73,7 +73,7 @@ export function About() {
         </div>
         <span data-rule className="block h-px bg-graphite/80" />
 
-        <div className="relative mt-60 grid grid-cols-[1fr_auto] max-lg:grid-cols-1 max-lg:gap-y-50">
+        <div className="relative mt-60 grid grid-cols-[1fr_auto] max-lg:grid-cols-1 max-lg:gap-y-50 md:max-lg:grid-cols-[1fr_calc(var(--spacing)*300)] md:max-lg:gap-x-36">
           {/* copy */}
           <div className="relative pt-2">
             <p data-kicker className={`flex items-center gap-8 text-umber ${small}`}>

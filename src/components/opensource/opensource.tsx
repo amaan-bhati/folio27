@@ -30,7 +30,7 @@ export function OpenSource() {
 
       <div className="relative mx-auto flex w-1693 max-lg:w-full max-lg:flex-col">
         {/* ---------- the record card ---------- */}
-        <aside className="relative w-502 shrink-0 px-70 pt-70 pb-64 max-lg:w-full max-lg:px-22 max-lg:pt-56 max-lg:pb-24">
+        <aside className="relative w-502 shrink-0 px-70 pt-70 pb-64 max-lg:w-full max-lg:px-22 max-lg:pt-56 max-lg:pb-24 md:max-lg:grid md:max-lg:grid-cols-[1fr_calc(var(--spacing)*400)] md:max-lg:gap-x-30">
           <span data-os-vrule className="absolute top-0 right-0 h-full w-px bg-graphite/25 max-lg:hidden" />
 
           <h2 data-title className="font-serif text-[length:calc(var(--spacing)*66)] leading-[0.98] tracking-[0.03em] uppercase max-lg:text-[length:calc(var(--spacing)*56)]">
@@ -44,7 +44,7 @@ export function OpenSource() {
             in public.
           </p>
 
-          <div data-os-drop className="relative mt-24 -ml-32 w-432 max-lg:mx-auto max-lg:mt-36 max-lg:w-full max-lg:max-w-420">
+          <div data-os-drop className="relative mt-24 -ml-32 w-432 max-lg:mx-auto max-lg:mt-36 max-lg:w-full max-lg:max-w-420 md:max-lg:col-start-2 md:max-lg:row-span-3 md:max-lg:row-start-1 md:max-lg:mt-10">
             <div
               data-os-tilt
               className="relative -rotate-[0.6deg] border border-[#d6c8ad] bg-[#eadfc9] px-32 pt-30 pb-28 shadow-[0_calc(var(--spacing)*16)_calc(var(--spacing)*30)_rgba(50,34,18,0.28)] max-lg:px-18"
@@ -64,21 +64,21 @@ export function OpenSource() {
 
               <div className="relative mt-18 flex items-end justify-between gap-12">
                 <div data-os-catalog className="flex rotate-[-0.6deg] border border-[#cdbfa4] bg-[#efe6d3] shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
-                  <div className="px-16 py-12">
+                  <div className="px-16 py-12 max-md:px-12">
                     <p className={`${tiny} text-[length:calc(var(--spacing)*7.5)]`}>Catalog no.</p>
-                    <p className="mt-6 font-serif text-[length:calc(var(--spacing)*16)] text-[#8e2f22]">OS-2027-001</p>
+                    <p className="mt-6 font-serif text-[length:calc(var(--spacing)*16)] whitespace-nowrap text-[#8e2f22]">OS-2027-001</p>
                   </div>
                   <span className="my-10 w-px bg-graphite/30" />
-                  <div className="px-16 py-12">
+                  <div className="px-16 py-12 max-md:px-12">
                     <p className={`${tiny} text-[length:calc(var(--spacing)*7.5)]`}>Archived on</p>
-                    <p className="mt-6 font-serif text-[length:calc(var(--spacing)*16)]">02 Jan 2027</p>
+                    <p className="mt-6 font-serif text-[length:calc(var(--spacing)*16)] whitespace-nowrap">02 Jan 2027</p>
                   </div>
                 </div>
                 <Stamp
                   ring={["Open source", "For everyone"]}
                   center={<span className="font-sans text-[length:calc(var(--spacing)*22)] font-light">&lt;/&gt;</span>}
                   tone="text-[#9b3426]/85"
-                  className="-mr-14 -mb-10 w-104 shrink-0 -rotate-12"
+                  className="-mr-14 -mb-10 w-104 shrink-0 -rotate-12 max-md:w-84"
                 />
               </div>
             </div>

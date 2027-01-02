@@ -12,7 +12,7 @@ import { useCommunityMotion } from "./motion";
  * margin notes. Everything is placed in design px of the 1716x1100 reference.
  */
 
-const MOBILE_PRINT = "max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:rotate-0";
+const MOBILE_PRINT = "max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:rotate-0 md:max-lg:mx-0";
 
 // every hairline rule on the spread
 const RULES = [
@@ -39,21 +39,21 @@ export function Community() {
     <section
       ref={root}
       id="community"
-      className="relative z-10 overflow-hidden bg-paper text-graphite [--spacing:calc(100vw/1716)] max-lg:[--spacing:calc(100vw/440)]"
+      className="relative z-10 overflow-hidden bg-paper text-graphite [--spacing:calc(100vw/1716)] max-lg:[--spacing:calc(100vw/440)] md:max-lg:[--spacing:calc(100vw/760)]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[url(/hero/grain.png)] opacity-35 mix-blend-multiply" />
 
-      <div className="relative mx-auto h-1120 w-1716 max-lg:flex max-lg:h-auto max-lg:w-full max-lg:flex-col max-lg:gap-56 max-lg:px-22 max-lg:pt-40 max-lg:pb-90">
+      <div className="relative mx-auto h-1120 w-1716 max-lg:flex max-lg:h-auto max-lg:w-full max-lg:flex-col max-lg:gap-56 max-lg:px-22 max-lg:pt-40 max-lg:pb-90 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center md:max-lg:gap-x-40 md:max-lg:gap-y-56">
         {RULES.map((r) => (
           <span key={r} data-rule={r.includes("h-px") ? "x" : "y"} aria-hidden className={`absolute bg-graphite/25 max-lg:hidden ${r}`} />
         ))}
 
         {/* ---------- opening ---------- */}
-        <h2 data-title className="absolute top-8 left-22 font-display text-[length:calc(var(--spacing)*74)] leading-[1] tracking-[-0.025em] uppercase max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:text-[length:calc(var(--spacing)*50)]">
+        <h2 data-title className="absolute top-8 left-22 md:max-lg:col-span-2 font-display text-[length:calc(var(--spacing)*74)] leading-[1] tracking-[-0.025em] uppercase max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:text-[length:calc(var(--spacing)*50)]">
           <span className="block">Building</span>
           <span className="block">Communities</span>
         </h2>
-        <div className="absolute top-225 left-22 w-190 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full">
+        <div className="absolute top-225 left-22 w-190 md:max-lg:col-span-2 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full">
           <p data-lede className="font-sans text-[length:calc(var(--spacing)*13.5)] leading-[1.58] text-graphite/90">
             Technology grows when people come together. Every workshop, every conversation, every late-night call has
             helped shape a stronger, more inclusive developer ecosystem.
@@ -141,7 +141,7 @@ export function Community() {
         <Print photo={PHOTOS.stage} frame className={`top-758 left-1060 w-215 -rotate-[1.5deg] ${MOBILE_PRINT}`} />
 
         {/* ---------- closing words ---------- */}
-        <blockquote data-quote className="absolute top-772 left-1330 w-210 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full">
+        <blockquote data-quote className="absolute top-772 left-1330 w-210 md:max-lg:col-span-2 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full">
           <span aria-hidden className="block font-serif text-[length:calc(var(--spacing)*72)] leading-[0.7]">
             &ldquo;
           </span>
@@ -160,7 +160,7 @@ export function Community() {
         />
 
         {/* ---------- over the years ---------- */}
-        <div data-stats className="absolute top-1046 left-16 flex w-1684 items-start font-sans max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:flex-wrap max-lg:gap-y-24">
+        <div data-stats className="absolute top-1046 left-16 md:max-lg:col-span-2 flex w-1684 items-start font-sans max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:flex-wrap max-lg:gap-y-24">
           <span className="w-136 pt-4 text-[length:calc(var(--spacing)*8.5)] tracking-[0.14em] uppercase max-lg:w-full">
             Over the years
           </span>

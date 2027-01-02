@@ -68,6 +68,7 @@ export function useToolboxMotion(root: RefObject<HTMLElement | null>) {
 
         // ---------- rows drift against each other ----------
         q("[data-tool-row]").forEach((row, r) => {
+          if (!window.matchMedia("(min-width: 1024px)").matches) return;
           gsap.fromTo(
             row,
             { x: (r % 2 ? -1 : 1) * 24 },
