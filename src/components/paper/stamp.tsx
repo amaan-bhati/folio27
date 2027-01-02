@@ -13,7 +13,7 @@ export function Stamp({
 }) {
   const id = ring.join("-").replace(/\W+/g, "");
   return (
-    <div data-stamp className={`relative aspect-square text-graphite/80 ${className}`}>
+    <div data-stamp className={`aspect-square text-graphite/80 ${className.includes("absolute") ? "" : "relative"} ${className}`}>
       <svg viewBox="0 0 120 120" className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <path id={`${id}-top`} d="M 18 60 A 42 42 0 0 1 102 60" />
