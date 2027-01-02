@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Masthead } from "@/components/paper/masthead";
 import { Stamp } from "@/components/paper/stamp";
+import { Crosshair } from "@/components/paper/crosshair";
 import { ROWS, TOOLS, type Tool } from "./data";
 import { useToolboxMotion } from "./motion";
 
@@ -14,16 +15,6 @@ import { useToolboxMotion } from "./motion";
 
 const tiny = "text-[length:calc(var(--spacing)*8.5)] tracking-[0.16em] uppercase";
 const aside = "text-[length:calc(var(--spacing)*10)] leading-[1.85] tracking-[0.16em] uppercase";
-
-function Crosshair({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" strokeWidth="0.9" />
-      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
-      <path d="M12 0v8M12 16v8M0 12h8M16 12h8" stroke="currentColor" strokeWidth="0.9" />
-    </svg>
-  );
-}
 
 function Specimen({ tool, tilt }: { tool: Tool; tilt: string }) {
   return (
