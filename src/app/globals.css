@@ -3,9 +3,20 @@
 @theme inline {
   --font-sans: var(--font-inter);
   --font-serif: var(--font-newsreader);
+  --font-display: var(--font-bodoni);
+  --font-hand: var(--font-la-belle);
+  --font-signature: var(--font-saint);
 
   --color-ink: #120c08;
   --color-cream: #efe4cf;
   --color-parchment: #e6d9c1;
   --color-sepia: #d3c6ae;
+
+  /* light paper pages */
+  --color-paper: #ebe5da;
+  --color-sheet: #f3eee5;
+  --color-graphite: #1d1915;
+  --color-pencil: #5d544a;
+  --color-rule: #cfc5b4;
+  --color-umber: #8b6c48;
 }

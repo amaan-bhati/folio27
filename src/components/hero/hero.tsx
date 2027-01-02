@@ -242,7 +242,7 @@ export function Hero() {
       <section
         ref={root}
         data-hero
-        className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink [--spacing:min(calc(100vw/1818),calc(100svh/1132))] max-lg:h-auto max-lg:min-h-svh max-lg:[--spacing:calc(100vw/640)]"
+        className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink lg:sticky lg:top-0 [--spacing:min(calc(100vw/1818),calc(100svh/1132))] max-lg:h-auto max-lg:min-h-svh max-lg:[--spacing:calc(100vw/640)]"
       >
         {/* ---------- table ---------- */}
         <div data-table-wrap className="absolute -inset-[4%]">
