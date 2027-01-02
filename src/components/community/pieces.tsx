@@ -86,9 +86,9 @@ export function EntryBlock({ entry }: { entry: Entry }) {
       <p data-entry-n className="font-serif text-[length:calc(var(--spacing)*22)] italic leading-none">
         {entry.n}
       </p>
-      <span data-entry-rule className="mt-8 block h-px w-24 bg-graphite/70" />
+      <span data-entry-rule className="mt-6 block h-px w-24 bg-graphite/70" />
 
-      <h3 className="mt-22 font-serif text-[length:calc(var(--spacing)*27)] leading-[1.12] tracking-[-0.015em]">
+      <h3 className="mt-16 font-serif text-[length:calc(var(--spacing)*25)] leading-[1.12] tracking-[-0.015em] whitespace-nowrap max-lg:whitespace-normal">
         {entry.title.map((t) => (
           <span key={t} className="block">
             {t}
@@ -96,24 +96,24 @@ export function EntryBlock({ entry }: { entry: Entry }) {
         ))}
       </h3>
 
-      <dl className="mt-20 grid grid-cols-[auto_1fr] gap-x-30 gap-y-10 font-serif text-[length:calc(var(--spacing)*11)] leading-[1.5]">
+      <dl className="mt-16 grid grid-cols-[calc(var(--spacing)*76)_1fr] gap-y-6 font-serif text-[length:calc(var(--spacing)*10.5)] leading-[1.45]">
         <Label>Role</Label>
         <dd>{entry.role}</dd>
         <Label>Duration</Label>
-        <dd className="flex items-center gap-6">
+        <dd className="flex items-center gap-6 whitespace-nowrap">
           {entry.from}
           <span className="inline-block h-px w-8 bg-current" />
           {entry.to}
         </dd>
         <div className="col-span-2">
           <Label>Contribution</Label>
-          <dd className="mt-6">{entry.contribution}</dd>
+          <dd className="mt-4">{entry.contribution}</dd>
         </div>
         <Label>Reach</Label>
         <dd>{entry.reach}</dd>
       </dl>
 
-      <p className="mt-24 font-serif text-[length:calc(var(--spacing)*12)] leading-[1.5] italic">
+      <p className="mt-16 font-serif text-[length:calc(var(--spacing)*11.5)] leading-[1.5] whitespace-nowrap italic max-lg:whitespace-normal">
         {entry.tagline.map((t) => (
           <span key={t} className="block">
             {t}

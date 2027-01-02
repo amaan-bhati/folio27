@@ -59,7 +59,7 @@ export const ENTRIES: Entry[] = [
       "Contributed to multiple open-source projects, fixed issues, improved docs, and mentored contributors.",
     reach: "Global",
     tagline: ["Code is open.", "Impact is infinite."],
-    place: "top-440 left-518 w-215",
+    place: "top-440 left-518 w-200",
   },
   {
     n: "05",
@@ -94,7 +94,7 @@ export const ENTRIES: Entry[] = [
       "Mentored developers through 1:1s, code reviews, career guidance, and project support.",
     reach: "100+ mentees",
     tagline: ["Guiding journeys. Celebrating wins."],
-    place: "top-765 left-458 w-180",
+    place: "top-760 left-458 w-180",
   },
   {
     n: "08",
@@ -106,7 +106,7 @@ export const ENTRIES: Entry[] = [
       "Spoke at conferences, hosted workshops, and shared knowledge on modern development.",
     reach: "8K+ attendees",
     tagline: ["Sharing knowledge.", "Creating ripple effects."],
-    place: "top-765 left-893 w-165",
+    place: "top-760 left-890 w-172",
   },
 ];
 
